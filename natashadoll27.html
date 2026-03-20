@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1823, initial-scale=1.0">
+    <title>NatashaDoll27 | Official Streaming Profile</title>
+    <!-- Google Fonts: Montserrat (Cuerpo) y Oswald (Impacto/Títulos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CONFIGURACIÓN BASE Y VARIABLES --- */
+        :root {
+            --width-fixed: 1823px;
+            --height-block: 900px;
+            --pink-vibrant: #ff007f;
+            --pink-deep: #880044;
+            --white-pearl: #fdfcfc;
+            --white-neon: #ffffff;
+            --gold-soft: #ffd700;
+            --bg-dark: #050005;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glow-text: 0 0 15px rgba(255, 0, 127, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--white-pearl);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: auto; /* Permitir scroll horizontal si la pantalla es menor a 1823px */
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- 2. CONTENEDOR MAESTRO (1823px) --- */
+        #main-container {
+            width: var(--width-fixed);
+            min-width: var(--width-fixed);
+            position: relative;
+            background: #0a000a;
+            border-left: 8px solid var(--white-pearl);
+            border-right: 8px solid var(--white-pearl);
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.2);
+            overflow: hidden;
+        }
+
+        /* Difuminado Lateral Atmosférico (Overlay) */
+        .atmospheric-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background: 
+                linear-gradient(90deg, rgba(255,0,127,0.15) 0%, transparent 250px),
+                linear-gradient(-90deg, rgba(255,0,127,0.15) 0%, transparent 250px);
+        }
+
+        /* --- 3. BLOQUES Y ESTRUCTURA --- */
+        .block {
+            width: 100%;
+            height: var(--height-block);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* Fondo base con viñeta volumétrica */
+            background: radial-gradient(circle at center, #2a001a 0%, #000000 70%);
+            padding: 40px 80px;
+            z-index: 10;
+        }
+
+        /* Efecto Infinito (Fades entre secciones) */
+        .block::before, .block::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .block::before {
+            top: 0;
+            background: linear-gradient(to bottom, #000000 0%, transparent 100%);
+        }
+        .block::after {
+            bottom: 0;
+            background: linear-gradient(to top, #000000 0%, transparent 100%);
+        }
+
+        /* --- 4. TIPOGRAFÍA Y TEXTOS --- */
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--white-neon);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px var(--pink-vibrant);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        h2 { 
+            font-size: 6rem; 
+            letter-spacing: 10px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 30px var(--pink-vibrant), 0 0 60px var(--pink-vibrant);
+        }
+        h3 { font-size: 2.5rem; letter-spacing: 4px; }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ddd;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        /* Texto Gradiente para descripciones */
+        .gradient-text {
+            background: linear-gradient(to right, var(--pink-vibrant), #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 500;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- 5. COMPONENTES UI: CRISTAL Y BOTONES --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 20;
+        }
+        
+        .glass-panel:hover {
+            border-color: var(--pink-vibrant);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+        }
+
+        /* Imágenes 3D */
+        .img-3d-container {
+            perspective: 1000px;
+            display: inline-block;
+            margin: 20px;
+        }
+        .img-3d {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            border-radius: 15px;
+            transform: rotateY(15deg) rotateX(5deg);
+            box-shadow: -15px 15px 25px rgba(0,0,0,0.6);
+            transition: transform 0.5s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+            object-fit: cover;
+        }
+        .img-3d-container:hover .img-3d {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+            border-color: var(--pink-vibrant);
+        }
+
+        /* --- 6. ESTILOS ESPECÍFICOS POR SECCIÓN --- */
+
+        /* WELCOME */
+        #welcome {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url('https://i.postimg.cc/qvmSRZ9g/Whats-App-Image-2026-03-19-at-10-11-54-PM.jpg');
+            background-size: cover;
+            background-position: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+        }
+        .title-giant {
+            font-size: 8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, #fff, #ffafda);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ABOUT ME LAYOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 90%;
+        }
+
+        /* ROOM GOALS */
+        .progress-container {
+            width: 80%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 10px;
+            margin-top: 40px;
+            border: 1px solid var(--white-pearl);
+        }
+        .progress-bar {
+            height: 40px;
+            width: 75%; /* Ejemplo estático */
+            background: linear-gradient(90deg, var(--pink-deep), var(--pink-vibrant), var(--white-pearl));
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 0 20px var(--pink-vibrant);
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px var(--pink-vibrant); }
+            50% { box-shadow: 0 0 30px var(--pink-vibrant), 0 0 10px #fff; }
+            100% { box-shadow: 0 0 15px var(--pink-vibrant); }
+        }
+
+        /* TIP MENU & GOLD TIER */
+        .tip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 90%;
+        }
+        .tip-column { text-align: center; }
+        .tip-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.1rem;
+        }
+        .gold-tier {
+            color: var(--gold-soft);
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        /* Efecto Shimmer Dorado */
+        .gold-tier::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+        /* Limpia el final de cada columna del Tip Menu */
+        .tip-column > .tip-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        /* RULES */
+        .rules-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 85%;
+        }
+        .rule-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 20px;
+            font-size: 1.5rem;
+        }
+        .icon-white { background: rgba(255,255,255,0.1); color: #fff; }
+        .icon-pink { background: rgba(255,0,127,0.2); color: var(--pink-vibrant); }
+
+        /* FAN CLUB */
+        .fan-club-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1600px;
+        }
+        .fan-card {
+            width: 450px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(255,0,127,0.1));
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            z-index: 20;
+            transition: transform 0.3s ease;
+        }
+        .fan-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink-vibrant);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.3);
+        }
+
+        /* SOCIALS */
+        .social-bubbles {
+            display: flex;
+            gap: 60px;
+            margin-top: 50px;
+        }
+        .bubble {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), rgba(255,0,127,0.4));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            animation: float 4s ease-in-out infinite;
+        }
+        .bubble:nth-child(2) { animation-delay: 1s; }
+        .bubble:nth-child(3) { animation-delay: 2s; }
+        .bubble:nth-child(4) { animation-delay: 0.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* SCHEDULE & LIFE GOALS */
+        .schedule-grid, .life-goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 90%;
+            text-align: center;
+        }
+        .goal-icon { font-size: 4rem; margin-bottom: 20px; color: var(--pink-vibrant); }
+
+        /* THANKS (Último bloque) */
+        .footer-block {
+            height: auto !important;
+            padding-bottom: 100px;
+            background: linear-gradient(to top, #1a000f, #000);
+        }
+
+        /* Galería de Fusión en Footer */
+        .fusion-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            height: 450px;
+        }
+        .fusion-img {
+            width: 320px;
+            height: 100%;
+            object-fit: cover;
+            margin: 0 -40px; /* Superposición para fusionar */
+            border-radius: 20px;
+            /* Máscara para desvanecer los bordes laterales */
+            -webkit-mask-image: linear-gradient(90deg, transparent 2%, black 20%, black 80%, transparent 98%);
+            mask-image: linear-gradient(90deg, transparent 2%, black 20%, black 80%, transparent 98%);
+            opacity: 0.85;
+            transition: all 0.5s ease;
+            filter: sepia(20%) contrast(1.1);
+            position: relative;
+        }
+        .fusion-img:hover {
+            opacity: 1;
+            z-index: 50;
+            transform: scale(1.1);
+            -webkit-mask-image: none; /* Quitar desvanecido al hover */
+            mask-image: none;
+            filter: none;
+            box-shadow: 0 0 50px var(--pink-vibrant);
+            border: 2px solid var(--white-pearl);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <!-- Difuminado Lateral Fijo -->
+        <div class="atmospheric-overlay"></div>
+
+        <!-- 1. WELCOME -->
+        <section id="welcome" class="block">
+            <h1 class="title-giant">NATASHADOLL27</h1>
+            <div class="glass-panel" style="margin-top: 20px; padding: 20px 60px;">
+                <h3 style="margin:0; font-weight: 300;">PREMIUM STREAMING EXPERIENCE</h3>
+            </div>
+            <i class="fas fa-chevron-down" style="font-size: 3rem; margin-top: 50px; animation: float 2s infinite;"></i>
+        </section>
+
+        <!-- 2. ABOUT ME -->
+        <section class="block">
+            <h2>ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="glass-panel">
+                    <p class="gradient-text">
+                        Welcome to my universe. I'm Natasha, a content creator passionate about visual excellence and genuine connection. More than just a stream, this is an immersive experience designed for those who value elegance and authenticity.
+                    </p>
+                    <p class="gradient-text">
+                        With years of perfecting the art of digital entertainment, my room is a sanctuary of good vibes, deep conversations, and limitless fun. Here, every second counts, and every interaction is memorable.
+                    </p>
+                </div>
+                <!-- Fusion Gallery for About Me (Upscaled) -->
+                <div class="fusion-gallery" style="height: 600px; margin-top: 0;">
+                    <img src="https://i.postimg.cc/52PT0kZy/Whats-App-Image-2026-03-19-at-10-11-54-PM-(1).jpg" class="fusion-img" style="width: 400px; z-index: 1;" alt="Natasha Portrait 1">
+                    <img src="https://i.postimg.cc/CxvX16W1/Whats-App-Image-2026-03-19-at-10-11-55-PM.jpg" class="fusion-img" style="width: 400px; z-index: 2;" alt="Natasha Portrait 2">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ROOM GOALS -->
+        <section class="block" style="background-image: url('https://i.postimg.cc/HkSRxPfp/Whats-App-Image-2026-03-19-at-10-11-55-PM-(1).jpg'); background-size: cover; background-blend-mode: multiply;">
+            <h2>ROOM GOALS</h2>
+            <div class="glass-panel" style="width: 80%; background: rgba(0, 0, 0, 0.8);">
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Item 1 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <span style="font-size: 1.2rem;">Lush & Shiny Show My Breasts 🍒✨🔥</span>
+                        <div style="text-align: right;">
+                            <span style="color: var(--pink-vibrant); font-weight: bold; font-size: 1.3rem;">40 Tks</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <span style="font-size: 1.2rem;">Golden View Full Pussy Reveal 🍯🍑💎</span>
+                        <div style="text-align: right;">
+                            <span style="color: var(--pink-vibrant); font-weight: bold; font-size: 1.3rem;">125 Tks</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 Highlighted -->
+                    <div class="gold-tier" style="display: flex; justify-content: space-between; align-items: center; padding: 15px;">
+                        <span style="font-size: 1.2rem;">Spray Milk 💦⚡</span>
+                        <div style="text-align: right;">
+                            <span style="font-weight: bold; font-size: 1.3rem;">150 Tks</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <span style="font-size: 1.2rem;">Deep Pleasures Fuck My Pussy With My Dildo 🍆💦⚡</span>
+                        <div style="text-align: right;">
+                            <span style="color: var(--pink-vibrant); font-weight: bold; font-size: 1.3rem;">550 Tks</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <span style="font-size: 1.2rem;">Ultimate Gush Watching My Squirt 🌊😈🔞</span>
+                        <div style="text-align: right;">
+                            <span style="color: var(--pink-vibrant); font-weight: bold; font-size: 1.3rem;">850 Tks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TIP MENU -->
+        <section class="block">
+            <h2>TIP MENU</h2>
+            <div class="glass-panel tip-grid">
+                <!-- Columna BÁSICO -->
+                <div class="tip-column">
+                    <h3>BASIC & TEASE</h3>
+                    <div class="tip-item"><span>Private Message ✉️😈</span><span>1 tks</span></div>
+                    <div class="tip-item"><span>Instagram 📸✨</span><span>5 tks</span></div>
+                    <div class="tip-item"><span>Hot Image Chat 🖼️🔥</span><span>10 tks</span></div>
+                    <div class="tip-item"><span>Punish My Ass x5 🔨🍑</span><span>15 tks</span></div>
+                    <div class="tip-item"><span>Change Underwear 👙🔄</span><span>25 tks</span></div>
+                    <div class="tip-item"><span>Bouncing Breasts 🍒💥</span><span>29 tks</span></div>
+                    <div class="tip-item"><span>Name on Breasts ✍️🍒</span><span>30 tks</span></div>
+                    <div class="tip-item"><span>Name on Ass ✍️🍑</span><span>35 tks</span></div>
+                    <div class="tip-item"><span>Punish My Ass x10 🔨🍑</span><span>37 tks</span></div>
+                    <div class="tip-item"><span>Oil in Breasts 🧴🍒✨</span><span>39 tks</span></div>
+                    <div class="tip-item"><span>Show Breasts 🍒🤤</span><span>40 tks</span></div>
+                    <div class="tip-item"><span>Sexy Ass Dance 💃🍑</span><span>44 tks</span></div>
+                    <div class="tip-item"><span>Dirty Talk 🎙️🔞</span><span>47 tks</span></div>
+                    <div class="tip-item"><span>Spit Out Breasts 💦🍒</span><span>50 tks</span></div>
+                </div>
+                <!-- Columna INTERMEDIO -->
+                <div class="tip-column">
+                    <h3>HOT ACTION</h3>
+                    <div class="tip-item"><span>Twerk Giant Ass 💃🍑</span><span>55 tks</span></div>
+                    <div class="tip-item"><span>Spank My Breasts 🖐️🍒</span><span>60 tks</span></div>
+                    <div class="tip-item"><span>Show Pretty Feet 👣💅</span><span>66 tks</span></div>
+                    <div class="tip-item"><span>Show My Ass 🍑✨</span><span>75 tks</span></div>
+                    <div class="tip-item gold-tier"><span>Drink Milk Breasts 🍑💦</span><span>75 tks</span></div>
+                    <div class="tip-item"><span>Fingers In Ass ☝️🍑</span><span>85 tks</span></div>
+                    <div class="tip-item"><span>Heels 👠✨</span><span>86 tks</span></div>
+                    <div class="tip-item"><span>Strip Naked 👗🚫😈</span><span>87 tks</span></div>
+                    <div class="tip-item"><span>Doggy Style Pose 🐾🔥</span><span>90 tks</span></div>
+                    <div class="tip-item"><span>Masturbation Pose 🧘‍♀️🔥</span><span>91 tks</span></div>
+                    <div class="tip-item"><span>Erotic Pantyhose 🕸️👠</span><span>93 tks</span></div>
+                    <div class="tip-item"><span>Oil In My Ass 🧴🍑✨</span><span>99 tks</span></div>
+                    <div class="tip-item"><span>Oil Whole Body 🧴💦</span><span>100 tks</span></div>
+                </div>
+                <!-- Columna PRO -->
+                <div class="tip-column">
+                    <h3 style="color: var(--gold-soft);">VIP & EXCLUSIVE</h3>
+                    <div class="tip-item"><span>Deep Throat Dildo 🍭😵‍💫</span><span>105 tks</span></div>
+                    <div class="tip-item gold-tier"><span>Suck My Dildo 🍭🤤</span><span>110 tks</span></div>
+                    <div class="tip-item"><span>Groan Name (1min) 🗣️❤️</span><span>124 tks</span></div>
+                    <div class="tip-item"><span>Pose Show Pussy 🐱✨</span><span>125 tks</span></div>
+                    <div class="tip-item gold-tier"><span>Spray Milk 💦⚡</span><span>150 tks</span></div>
+                    <div class="tip-item"><span>Oil Pussy + Fingers 🧴🐱</span><span>180 tks</span></div>
+                    <div class="tip-item"><span>WhatsApp 📱✅</span><span>222 tks</span></div>
+                    <div class="tip-item"><span>Fuck Pussy w/ Dildo 🍆🐱</span><span>550 tks</span></div>
+                    <div class="tip-item gold-tier"><span>My Squirt 🌊⛲🤤</span><span>850 tks</span></div>
+                    <div class="tip-item gold-tier"><span>Go & Rest Beautiful 😴</span><span>3000 tks</span></div>
+                    <div class="tip-item gold-tier"><span>Make Me Very Happy 💖</span><span>7000 tks</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. RULES -->
+        <section class="block">
+            <h2>HOUSE RULES</h2>
+            <div class="rules-container glass-panel">
+                <!-- Reglas Permitidas -->
+                <div style="border-right: 1px solid rgba(255,255,255,0.1); padding-right: 20px;">
+                    <h3 style="color: #4effef; margin-bottom: 30px;">WELCOME</h3>
+                    <div class="rule-item"><div class="icon-box icon-white"><i class="fas fa-heart"></i></div><p>Mutual respect always.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-white"><i class="fas fa-comment"></i></div><p>Active and positive chat.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-white"><i class="fas fa-share-alt"></i></div><p>Share the stream.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-white"><i class="fas fa-gift"></i></div><p>Support my goals.</p></div>
+                </div>
+                <!-- Restricciones -->
+                <div style="padding-left: 20px;">
+                    <h3 style="color: var(--pink-vibrant); margin-bottom: 30px;">FORBIDDEN</h3>
+                    <div class="rule-item"><div class="icon-box icon-pink"><i class="fas fa-ban"></i></div><p>No spam or advertising.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-pink"><i class="fas fa-user-slash"></i></div><p>No insults or racism.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-pink"><i class="fas fa-stop-circle"></i></div><p>No demands without tipping.</p></div>
+                    <div class="rule-item"><div class="icon-box icon-pink"><i class="fas fa-video-slash"></i></div><p>No screen recording.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FAN CLUB -->
+        <section class="block" style="background-image: url('https://i.postimg.cc/cLD2H5V0/Whats-App-Image-2026-03-19-at-10-11-55-PM-(2).jpg'); background-size: cover; background-blend-mode: overlay; justify-content: flex-start; padding-top: 0px;">
+            <h2 style="margin-top: -50px;">FAN CLUB VIP</h2>
+            <div class="fan-club-container">
+                <!-- Left Card: Invitation -->
+                <div class="fan-card">
+                    <i class="fas fa-crown" style="font-size: 5rem; color: var(--gold-soft); margin-bottom: 30px;"></i>
+                    <h3 class="gradient-text" style="font-size: 3rem; line-height: 1.2; margin-bottom: 20px;">NATASHA<br>ELITE</h3>
+                    <button style="padding: 15px 50px; background: var(--pink-vibrant); border: none; color: white; font-size: 1.5rem; border-radius: 50px; cursor: pointer; font-family: 'Oswald'; box-shadow: 0 0 20px var(--pink-vibrant);">JOIN NOW</button>
+                </div>
+
+                <!-- Right Card: Benefits -->
+                <div class="fan-card" style="align-items: flex-start; text-align: left;">
+                    <h3 style="color: var(--white-neon); font-size: 2.5rem; margin-bottom: 30px; width: 100%; text-align: center;">BENEFITS</h3>
+                    <ul style="list-style: none; font-size: 1.4rem; color: #ddd; line-height: 2;">
+                        <li><i class="fas fa-certificate" style="color: var(--gold-soft); width: 30px;"></i> Special Badge</li>
+                        <li><i class="fas fa-user-friends" style="color: var(--pink-vibrant); width: 30px;"></i> Private Group</li>
+                        <li><i class="fas fa-camera-retro" style="color: #fff; width: 30px;"></i> Monthly Zings</li>
+                        <li><i class="fas fa-gem" style="color: var(--pink-vibrant); width: 30px;"></i> Exclusive Content</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SOCIALS -->
+        <section class="block">
+            <h2>SOCIAL MEDIA</h2>
+            <div class="glass-panel" style="margin-bottom: 30px; max-width: 900px; padding: 30px;">
+                <p class="gradient-text" style="text-align: center; margin: 0; font-size: 1.4rem;">
+                    The show doesn't end here. Join my digital inner circle to unlock a world of exclusive updates, spicy behind-the-scenes moments, and day-to-day adventures. My social media is where we keep the connection alive 24/7—don't be a stranger, come say hi!
+                </p>
+            </div>
+            <div class="social-bubbles" style="position: relative;">
+                <!-- Background Glow/Blur behind icons -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120%; height: 120%; background: radial-gradient(ellipse at center, rgba(255,0,127,0.5), transparent 70%); filter: blur(40px); z-index: -1;"></div>
+                
+                <div class="bubble"><i class="fab fa-instagram"></i></div>
+                <div class="bubble"><i class="fab fa-twitter"></i></div> <!-- X logo old twitter for safety -->
+                <div class="bubble"><i class="fab fa-telegram"></i></div>
+                <div class="bubble"><i class="fab fa-whatsapp"></i></div>
+            </div>
+            <div style="display: flex; gap: 40px; margin-top: 50px;">
+                <div class="img-3d-container">
+                    <img src="https://i.postimg.cc/vZPkBSpy/Whats-App-Image-2026-03-19-at-10-11-55-PM-(3).jpg" class="img-3d" style="height: 280px;" alt="Socials Img 1">
+                </div>
+                <div class="img-3d-container">
+                    <img src="https://i.postimg.cc/XYNtn0D4/Whats-App-Image-2026-03-19-at-10-13-41-PM.jpg" class="img-3d" style="height: 280px;" alt="Socials Img 2">
+                </div>
+                <div class="img-3d-container">
+                    <img src="https://i.postimg.cc/CxvX1699/Whats-App-Image-2026-03-19-at-10-13-41-PM-(1).jpg" class="img-3d" style="height: 280px;" alt="Socials Img 3">
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SCHEDULE -->
+        <section class="block">
+            <h2>SCHEDULE</h2>
+            <div class="glass-panel schedule-grid" style="grid-template-columns: 1fr;">
+                <div style="font-size: 4rem; font-family: 'Oswald'; margin-bottom: 20px; color: var(--white-neon); text-shadow: 0 0 20px rgba(255,255,255,0.8);">
+                    LIVE NOW
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center;">
+                    <div style="border: 1px solid rgba(255,255,255,0.2); padding: 20px;">
+                        <h4>MONDAY</h4>
+                        <p style="margin:0; color: var(--pink-vibrant);">10 PM EST</p>
+                    </div>
+                    <div style="border: 1px solid rgba(255,255,255,0.2); padding: 20px;">
+                        <h4>WEDNESDAY</h4>
+                        <p style="margin:0; color: var(--pink-vibrant);">10 PM EST</p>
+                    </div>
+                    <div style="border: 1px solid rgba(255,255,255,0.2); padding: 20px;">
+                        <h4>FRIDAY</h4>
+                        <p style="margin:0; color: var(--pink-vibrant);">11 PM EST</p>
+                    </div>
+                    <div style="border: 1px solid rgba(255,255,255,0.2); padding: 20px;">
+                        <h4>SATURDAY</h4>
+                        <p style="margin:0; color: var(--pink-vibrant);">RANDOM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. MY LIFE GOALS -->
+        <section class="block">
+            <h2>MY LIFE GOALS</h2>
+            <div class="glass-panel life-goals-grid">
+                <div>
+                    <i class="fas fa-plane-departure goal-icon"></i>
+                    <h4>TRAVEL THE WORLD</h4>
+                    <p style="font-size: 0.9rem;">Visit Paris and Tokyo.</p>
+                </div>
+                <div>
+                    <i class="fas fa-home goal-icon"></i>
+                    <h4>DREAM HOUSE</h4>
+                    <p style="font-size: 0.9rem;">My own studio.</p>
+                </div>
+                <div>
+                    <i class="fas fa-paw goal-icon"></i>
+                    <h4>ANIMAL SHELTER</h4>
+                    <p style="font-size: 0.9rem;">Help pets.</p>
+                </div>
+                <div>
+                    <i class="fas fa-camera goal-icon"></i>
+                    <h4>PRO GEAR</h4>
+                    <p style="font-size: 0.9rem;">Sony Alpha 7IV.</p>
+                </div>
+                <div>
+                    <i class="fas fa-gem goal-icon"></i>
+                    <h4>JEWELRY</h4>
+                    <p style="font-size: 0.9rem;">Personal collection.</p>
+                </div>
+                <div>
+                    <i class="fas fa-car goal-icon"></i>
+                    <h4>NEW CAR</h4>
+                    <p style="font-size: 0.9rem;">Sports Model.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. THANKS & FOOTER -->
+        <section class="block footer-block">
+            <h2 style="font-size: 6rem; margin-top: 50px;">THANK YOU FOR BEING HERE</h2>
+            <div class="glass-panel" style="max-width: 1000px; margin-bottom: 20px; padding: 30px;">
+                <p class="gradient-text" style="font-size: 1.4rem; text-align: center; margin: 0;">
+                    Every moment shared here is a treasure. Your energy, your tips, and your company build this universe. Thank you for being part of my story and making every stream unforgettable. Until next time, keep shining.
+                </p>
+            </div>
+            
+            <div class="fusion-gallery">
+                <img src="https://i.postimg.cc/x1jB9SFY/Whats-App-Image-2026-03-19-at-10-13-40-PM.jpg" class="fusion-img" style="z-index: 1;" alt="Thanks 1">
+                <img src="https://i.postimg.cc/4x4jXTFg/Whats-App-Image-2026-03-19-at-10-13-41-PM-(2).jpg" class="fusion-img" style="z-index: 2;" alt="Thanks 2">
+                <img src="https://i.postimg.cc/52PT0kZy/Whats-App-Image-2026-03-19-at-10-11-54-PM-(1).jpg" class="fusion-img" style="z-index: 1;" alt="Thanks 3">
+            </div>
+
+            <p style="margin-top: 60px; font-size: 0.8rem; color: #555;">&copy; 2026 NatashaDoll27. All Rights Reserved.</p>
+        </section>
+
+    </div>
+</body>
+</html>
